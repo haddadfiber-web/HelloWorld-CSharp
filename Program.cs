@@ -1,2 +1,1 @@
-Console.WriteLine("Hello, World!");
-Console.WriteLine("Bienvenue dans mon premier projet C# sur GitHub.");
+// Point d'entrée généré automatiquement par WPF via App.xaml.
