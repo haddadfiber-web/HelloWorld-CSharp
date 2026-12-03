@@ -1,0 +1,129 @@
+<Window x:Class="HelloWorld.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="DepotPro - Gestion de dépôt" Height="820" Width="1440" MinHeight="650" MinWidth="1100"
+ WindowStartupLocation="CenterScreen" Background="#F3F6FA">
+ <Window.Resources>
+  <Style x:Key="NavButtonStyle" TargetType="Button">
+   <Setter Property="Foreground" Value="#DCE6F2"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+   <Setter Property="Padding" Value="18,13"/><Setter Property="FontSize" Value="14"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="8,2"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7">
+     <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True">
+     <Setter TargetName="Bd" Property="Background" Value="#29466C"/><Setter Property="Foreground" Value="White"/>
+    </Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="MetricCardStyle" TargetType="Border">
+   <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="10"/>
+   <Setter Property="Padding" Value="20"/><Setter Property="Margin" Value="0,0,16,16"/>
+  </Style>
+ </Window.Resources>
+ <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Grid.Column="0" Background="#172B4D"><DockPanel LastChildFill="True">
+   <StackPanel DockPanel.Dock="Top" Margin="20,24,20,24">
+    <TextBlock Text="DEPOT PRO" Foreground="White" FontSize="23" FontWeight="Bold"/>
+    <TextBlock Text="GESTION &amp; LOGISTIQUE" Foreground="#9FB4CE" FontSize="10" Margin="1,5,0,0"/>
+   </StackPanel>
+   <StackPanel DockPanel.Dock="Bottom" Margin="18,12,18,20">
+    <Border Height="1" Background="#38516F" Margin="0,0,0,14"/>
+    <TextBlock Text="Connecté : Administrateur" Foreground="#9FB4CE" FontSize="11"/>
+    <TextBlock Text="Version 1.0 • .NET 8" Foreground="#7189A7" FontSize="10" Margin="0,5,0,0"/>
+   </StackPanel>
+   <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+    <TextBlock Text="ESPACE DE TRAVAIL" Foreground="#7891B0" FontSize="10" FontWeight="Bold" Margin="20,0,0,8"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="▦   Tableau de bord" Tag="Tableau de bord" Click="Navigate_Click" Background="#24558A"/>
+    <TextBlock Text="GESTION DU STOCK" Foreground="#7891B0" FontSize="10" FontWeight="Bold" Margin="20,20,0,8"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="▤   Articles" Tag="Articles" Click="Navigate_Click"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="⇩   Réceptions" Tag="Réceptions" Click="Navigate_Click"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="⇧   Expéditions" Tag="Expéditions" Click="Navigate_Click"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="▣   Mouvements de stock" Tag="Mouvements de stock" Click="Navigate_Click"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="▧   Inventaires" Tag="Inventaires" Click="Navigate_Click"/>
+    <TextBlock Text="PARTENAIRES" Foreground="#7891B0" FontSize="10" FontWeight="Bold" Margin="20,20,0,8"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="♙   Fournisseurs" Tag="Fournisseurs" Click="Navigate_Click"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="♧   Clients" Tag="Clients" Click="Navigate_Click"/>
+    <TextBlock Text="PILOTAGE" Foreground="#7891B0" FontSize="10" FontWeight="Bold" Margin="20,20,0,8"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="▥   Rapports" Tag="Rapports" Click="Navigate_Click"/>
+    <Button Style="{StaticResource NavButtonStyle}" Content="⚙   Paramètres" Tag="Paramètres" Click="Navigate_Click"/>
+   </StackPanel></ScrollViewer>
+  </DockPanel></Border>
+  <Grid Grid.Column="1"><Grid.RowDefinitions><RowDefinition Height="70"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Border Grid.Row="0" Background="White" BorderBrush="#E3E9F0" BorderThickness="0,0,0,1">
+    <Grid Margin="28,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel VerticalAlignment="Center"><TextBlock Text="GESTION DE DÉPÔT" Foreground="#7A899B" FontSize="10" FontWeight="Bold"/>
+      <TextBlock Text="Espace de travail" Foreground="#20344F" FontSize="16" FontWeight="SemiBold"/></StackPanel>
+     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock Text="●" Foreground="#22A06B" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <TextBlock Text="Système opérationnel" Foreground="#607086" FontSize="12" VerticalAlignment="Center"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Margin="30">
+    <TextBlock x:Name="PageTitle" Text="Tableau de bord" FontSize="27" FontWeight="Bold" Foreground="#20344F"/>
+    <TextBlock x:Name="PageSubtitle" Text="Vue d'ensemble de votre activité de dépôt" FontSize="13" Foreground="#78879A" Margin="0,7,0,24"/>
+    <StackPanel x:Name="ContentHost">
+     <UniformGrid Columns="4" Margin="0,0,0,10">
+      <Border Style="{StaticResource MetricCardStyle}"><StackPanel>
+       <TextBlock Text="ARTICLES RÉFÉRENCÉS" Foreground="#78879A" FontSize="10" FontWeight="Bold"/>
+       <TextBlock Text="1 248" Foreground="#20344F" FontSize="30" FontWeight="Bold" Margin="0,9,0,3"/>
+       <TextBlock Text="Catalogue des articles" Foreground="#22A06B" FontSize="11"/>
+      </StackPanel></Border>
+      <Border Style="{StaticResource MetricCardStyle}"><StackPanel>
+       <TextBlock Text="RÉCEPTIONS DU JOUR" Foreground="#78879A" FontSize="10" FontWeight="Bold"/>
+       <TextBlock Text="18" Foreground="#20344F" FontSize="30" FontWeight="Bold" Margin="0,9,0,3"/>
+       <TextBlock Text="Opérations enregistrées" Foreground="#1677C8" FontSize="11"/>
+      </StackPanel></Border>
+      <Border Style="{StaticResource MetricCardStyle}"><StackPanel>
+       <TextBlock Text="EXPÉDITIONS DU JOUR" Foreground="#78879A" FontSize="10" FontWeight="Bold"/>
+       <TextBlock Text="12" Foreground="#20344F" FontSize="30" FontWeight="Bold" Margin="0,9,0,3"/>
+       <TextBlock Text="Bons de sortie" Foreground="#1677C8" FontSize="11"/>
+      </StackPanel></Border>
+      <Border Style="{StaticResource MetricCardStyle}" Margin="0,0,0,16"><StackPanel>
+       <TextBlock Text="ALERTES DE STOCK" Foreground="#78879A" FontSize="10" FontWeight="Bold"/>
+       <TextBlock Text="5" Foreground="#C77B19" FontSize="30" FontWeight="Bold" Margin="0,9,0,3"/>
+       <TextBlock Text="Articles à réapprovisionner" Foreground="#C77B19" FontSize="11"/>
+      </StackPanel></Border>
+     </UniformGrid>
+     <Grid Margin="0,4,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="22" Margin="0,0,16,0"><StackPanel>
+       <TextBlock Text="Activité récente" FontSize="17" FontWeight="SemiBold" Foreground="#20344F"/>
+       <TextBlock Text="Suivi des dernières opérations du dépôt" Foreground="#8794A5" FontSize="12" Margin="0,5,0,18"/>
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock Text="Opération" FontWeight="Bold" Foreground="#8794A5" FontSize="10"/>
+        <TextBlock Grid.Column="1" Text="Date" FontWeight="Bold" Foreground="#8794A5" FontSize="10" Margin="10,0"/>
+        <TextBlock Grid.Column="2" Text="Statut" FontWeight="Bold" Foreground="#8794A5" FontSize="10"/>
+       </Grid><Separator Margin="0,10"/>
+       <Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock Text="Réception REC-2026-018" Foreground="#34465D" FontSize="12"/>
+        <TextBlock Grid.Column="1" Text="03/12/2026" Foreground="#78879A" FontSize="11" Margin="10,0"/>
+        <TextBlock Grid.Column="2" Text="Validée" Foreground="#22A06B" FontSize="11"/>
+       </Grid>
+       <Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock Text="Expédition EXP-2026-011" Foreground="#34465D" FontSize="12"/>
+        <TextBlock Grid.Column="1" Text="03/12/2026" Foreground="#78879A" FontSize="11" Margin="10,0"/>
+        <TextBlock Grid.Column="2" Text="En cours" Foreground="#C77B19" FontSize="11"/>
+       </Grid>
+       <Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock Text="Inventaire INV-2026-004" Foreground="#34465D" FontSize="12"/>
+        <TextBlock Grid.Column="1" Text="02/12/2026" Foreground="#78879A" FontSize="11" Margin="10,0"/>
+        <TextBlock Grid.Column="2" Text="Brouillon" Foreground="#78879A" FontSize="11"/>
+       </Grid>
+      </StackPanel></Border>
+      <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="22"><StackPanel>
+       <TextBlock Text="Accès rapides" FontSize="17" FontWeight="SemiBold" Foreground="#20344F"/>
+       <TextBlock Text="Actions fréquentes" Foreground="#8794A5" FontSize="12" Margin="0,5,0,15"/>
+       <Button Content="＋  Nouvelle réception" Tag="Réceptions" Click="Navigate_Click" Padding="12" Margin="0,3" Background="#EAF3FC" Foreground="#1769AA" BorderThickness="0" HorizontalContentAlignment="Left"/>
+       <Button Content="＋  Nouvelle expédition" Tag="Expéditions" Click="Navigate_Click" Padding="12" Margin="0,3" Background="#EAF3FC" Foreground="#1769AA" BorderThickness="0" HorizontalContentAlignment="Left"/>
+       <Button Content="▤  Consulter les articles" Tag="Articles" Click="Navigate_Click" Padding="12" Margin="0,3" Background="#EAF3FC" Foreground="#1769AA" BorderThickness="0" HorizontalContentAlignment="Left"/>
+       <Button Content="▧  Lancer un inventaire" Tag="Inventaires" Click="Navigate_Click" Padding="12" Margin="0,3" Background="#EAF3FC" Foreground="#1769AA" BorderThickness="0" HorizontalContentAlignment="Left"/>
+      </StackPanel></Border>
+     </Grid>
+    </StackPanel>
+   </StackPanel></ScrollViewer>
+  </Grid>
+ </Grid>
+</Window>
