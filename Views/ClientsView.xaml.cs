@@ -30,8 +30,11 @@ public partial class ClientsView : UserControl
 
             _clients.Clear();
             foreach (var client in rows) _clients.Add(client);
+            ClientsGrid.ItemsSource = _clients;
             CountText.Text = $"{_clients.Count} client(s) enregistré(s)";
             StatusText.Text = "Base de données SQLite connectée.";
+            if (!string.IsNullOrWhiteSpace(SearchBox.Text))
+                ApplySearch(SearchBox.Text);
         }
         catch (Exception ex)
         {
@@ -72,9 +75,7 @@ public partial class ClientsView : UserControl
 
             Client client;
             if (_selectedClientId.HasValue)
-            {
                 client = await db.Clients.FirstAsync(c => c.Id == _selectedClientId.Value);
-            }
             else
             {
                 client = new Client { DateCreation = DateTime.Now };
@@ -91,9 +92,9 @@ public partial class ClientsView : UserControl
             client.Ville = VilleBox.Text.Trim();
 
             await db.SaveChangesAsync();
-            StatusText.Text = _selectedClientId.HasValue ? "Client modifié avec succès." : "Client créé avec succès.";
             await LoadClientsAsync();
             New_Click(sender, e);
+            StatusText.Text = "Client enregistré avec succès.";
         }
         catch (Exception ex)
         {
@@ -148,16 +149,25 @@ public partial class ClientsView : UserControl
 
     private void Search_TextChanged(object sender, TextChangedEventArgs e)
     {
-        if (ClientsGrid is null) return;
-        var query = SearchBox.Text.Trim();
-        var filtered = _clients.Where(c =>
+        if (ClientsGrid is null || SearchBox is null) return;
+        ApplySearch(SearchBox.Text);
+    }
+
+    private void ApplySearch(string value)
+    {
+        var query = value.Trim();
+        if (query.Length == 0)
+        {
+            ClientsGrid.ItemsSource = _clients;
+            return;
+        }
+
+        ClientsGrid.ItemsSource = _clients.Where(c =>
             c.Code.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             c.Nom.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             c.Prenom.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             c.Societe.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             c.Telephone.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             c.Ville.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
-
-        ClientsGrid.ItemsSource = filtered;
     }
 }
